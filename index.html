@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Someone Special 💖</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #1a1a2e, #0f0f1a);
+            overflow: hidden;
+            color: white;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255,105,180,0.5);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            color: #ff4da6;
+            text-shadow: 0 0 15px #ff4da6;
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yes {
+            background: #ff4da6;
+            color: white;
+        }
+
+        #yes:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 20px #ff4da6;
+        }
+
+        #no {
+            background: #ccc;
+        }
+
+        .flower, .star {
+            position: fixed;
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="content">
+    <h1>Hai 😊</h1>
+    <p>Masukkan nama kamu dulu...</p>
+    <input type="text" id="nama" placeholder="Nama kamu">
+    <br>
+    <button onclick="lanjut()">Lanjut 🌹</button>
+</div>
+
+<script>
+let namaCewek = "";
+
+function typeWriter(text, elementId, speed=50) {
+    let i = 0;
+    document.getElementById(elementId).innerHTML = "";
+    function typing() {
+        if (i < text.length) {
+            document.getElementById(elementId).innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+function lanjut(){
+    namaCewek = document.getElementById("nama").value;
+    if(namaCewek === ""){
+        alert("Isi namanya dulu ya 😊");
+        return;
+    }
+
+    document.getElementById("content").innerHTML = `
+        <h1 id="judul"></h1>
+        <p id="pesan"></p>
+        <h2>Mau gak jadi pacarku? 💖</h2>
+        <button id="yes" onclick="iya()">Iya 💕</button>
+        <button id="no" onmouseover="kabur()">Tidak 😅</button>
+    `;
+
+    typeWriter("Hai " + namaCewek + " 🌹", "judul", 80);
+    setTimeout(() => {
+        typeWriter("Aku sudah lama menyimpan perasaan ini...", "pesan", 40);
+    }, 1500);
+}
+
+function iya(){
+    document.body.innerHTML = `
+        <h1 style="text-align:center;margin-top:200px;
+        font-size:50px;color:#ff4da6;
+        text-shadow:0 0 25px #ff4da6;
+        animation: fadeIn 2s;">
+        💖 ${namaCewek}, kamu sekarang resmi jadi pacarku 🌹✨
+        </h1>
+    `;
+}
+
+function kabur(){
+    let btn = document.getElementById("no");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+}
+
+/* Bintang berkedip */
+setInterval(() => {
+    let star = document.createElement("div");
+    star.innerHTML = "✨";
+    star.classList.add("star");
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.opacity = Math.random();
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 2000);
+}, 300);
+
+/* Bunga jatuh */
+setInterval(() => {
+    let flower = document.createElement("div");
+    flower.innerHTML = ["🌸","🌺","🌹","💐"][Math.floor(Math.random()*4)];
+    flower.classList.add("flower");
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.top = "-20px";
+    document.body.appendChild(flower);
+
+    let fall = setInterval(() => {
+        flower.style.top = (flower.offsetTop + 5) + "px";
+        if(flower.offsetTop > window.innerHeight){
+            clearInterval(fall);
+            flower.remove();
+        }
+    }, 50);
+}, 500);
+</script>
+
+</body>
+</html>
